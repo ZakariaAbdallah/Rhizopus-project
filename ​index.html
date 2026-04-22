@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rhizopus: The Master Educator</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #27ae60;
+            --dark: #1a252f;
+            --accent: #e67e22;
+            --light: #f4f7f6;
+        }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; margin: 0; background: var(--light); color: var(--primary); }
+        header { background: var(--dark); color: white; padding: 40px 20px; text-align: center; border-bottom: 5px solid var(--secondary); }
+        nav { display: flex; justify-content: center; background: var(--primary); position: sticky; top: 0; z-index: 100; overflow-x: auto; }
+        nav button { background: none; border: none; color: white; padding: 15px 25px; cursor: pointer; font-size: 14px; font-weight: bold; text-transform: uppercase; transition: 0.3s; white-space: nowrap; }
+        nav button:hover { background: var(--secondary); }
+        .container { max-width: 1000px; margin: 30px auto; padding: 20px; background: white; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        .content-section { display: none; }
+        .active { display: block; animation: slideIn 0.4s ease-out; }
+        @keyframes slideIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        h2 { color: var(--secondary); border-left: 5px solid var(--secondary); padding-left: 15px; margin-top: 30px; }
+        .process-card { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 20px; margin-bottom: 20px; transition: transform 0.2s; }
+        
+        /* Quiz Styling */
+        .quiz-container { background: #f9f9f9; padding: 30px; border-radius: 10px; border: 2px dashed #ccc; text-align: center; }
+        .question-text { font-weight: bold; font-size: 1.2rem; margin-bottom: 20px; display: block; }
+        .dok-badge { font-size: 0.8rem; background: var(--accent); color: white; padding: 2px 8px; border-radius: 5px; margin-bottom: 10px; display: inline-block; }
+        .option-btn { display: block; width: 100%; margin-bottom: 10px; padding: 12px; background: white; border: 1px solid #ddd; border-radius: 5px; cursor: pointer; font-size: 1rem; transition: 0.2s; }
+        .option-btn:hover { background: #e8f5e9; border-color: var(--secondary); }
+        #quiz-controls { margin-top: 20px; display: flex; justify-content: space-between; align-items: center; }
+        .nav-btn { background: var(--primary); color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; }
+        
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { text-align: left; padding: 15px; border-bottom: 1px solid #ddd; }
+        th { background-color: var(--primary); color: white; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Rhizopus Stolonifer</h1>
+    <p>Scientific Interactive Learning Platform</p>
+</header>
+
+<nav>
+    <button onclick="showSection('morphology')">Morphology</button>
+    <button onclick="showSection('mrs-gren')">Life Processes</button>
+    <button onclick="showSection('importance')">Economic Importance</button>
+    <button onclick="showSection('quiz')">Test Your Knowledge (50 Qs)</button>
+</nav>
+
+<div class="container">
+    
+    <section id="morphology" class="content-section active">
+        <h2>Physical Features & Structure</h2>
+        <p><i>"Rhizopus is a genus of filamentous fungi belonging to the phylum zygomycota, characterized by coenocytic hyphae and the ability to reproduce asexually through sporangiophores and sexually through zygospores."</i></p>
+        
+        <div class="process-card">
+            <h3>Structural Anatomy</h3>
+            <ul>
+                <li><strong>Mycelium:</strong> The vegetative body consisting of a network of hyphae.</li>
+                <li><strong>Stolons:</strong> Horizontal hyphae that colonize the surface area.</li>
+                <li><strong>Rhizoids:</strong> Branching clusters that grow into the substrate for anchorage and digestion.</li>
+                <li><strong>Sporangiophores:</strong> Erect, vertical stalks produced from the nodes.</li>
+                <li><strong>Sporangia:</strong> Black globose structures containing numerous asexual spores.</li>
+                <li><strong>Gametangia:</strong> Specialized hyphal tips produced during sexual reproduction when two compatible mating types meet.</li>
+                <li><strong>Zygosporangium:</strong> A thick-walled, dark, resistant structure formed after the fusion of gametangia; it houses the developing zygospore.</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="mrs-gren" class="content-section">
+        <h2>The 7 Life Processes</h2>
+        <div class="process-card"><strong>Movement:</strong> Protoplasmic streaming and growth-based extension of stolons.</div>
+        <div class="process-card"><strong>Respiration:</strong> Aerobic breakdown of glucose to ATP.</div>
+        <div class="process-card"><strong>Sensitivity:</strong> Chemotropism (food), Hydrotropism (water), and Phototropism (light).</div>
+        <div class="process-card"><strong>Growth:</strong> Apical elongation of hyphal tips.</div>
+        <div class="process-card"><strong>Reproduction:</strong> Asexual (sporulation) and Sexual (conjugation).</div>
+        <div class="process-card"><strong>Excretion:</strong> Diffusion of metabolic waste ($CO_2$, organic acids).</div>
+        <div class="process-card"><strong>Nutrition:</strong> Saprophytic; extracellular digestion via rhizoids.</div>
+    </section>
+
+    <section id="importance" class="content-section">
+        <h2>Economic Importance</h2>
+        <table>
+            <tr><th>Application</th><th>Impact</th></tr>
+            <tr><td>Food</td><td>Tempeh production (Rhizopus oligosporus).</td></tr>
+            <tr><td>Industry</td><td>Production of Lactic and Fumaric acids.</td></tr>
+            <tr><td>Medicine</td><td>Synthesizing Cortisone and steroids.</td></tr>
+            <tr><td>Harmful</td><td>Food spoilage and Mucormycosis.</td></tr>
+        </table>
+    </section>
+
+    <section id="quiz" class="content-section">
+        <div class="quiz-container">
+            <div id="quiz-header">
+                <span id="dok-level" class="dok-badge">DOK Level 1</span>
+                <span id="question-number" style="float:right">Question 1 of 50</span>
+            </div>
+            <div id="question-text" class="question-text">Loading question...</div>
+            <div id="options-container"></div>
+            <div id="quiz-controls">
+                <button class="nav-btn" onclick="prevQuestion()">Previous</button>
+                <div id="feedback"></div>
+                <button class="nav-btn" onclick="nextQuestion()">Next</button>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+<script>
+    // 50 Questions Dataset spanning DOK 1-4
+    const quizData = [
+        // DOK 1: Recall & Reproduction
+        { q: "To which phylum does Rhizopus belong?", a: ["Zygomycota", "Ascomycota", "Basidiomycota", "Deuteromycota"], c: 0, d: 1 },
+        { q: "What is the term for hyphae that lack cross-walls?", a: ["Septate", "Coenocytic", "Multicellular", "Rhizoidal"], c: 1, d: 1 },
+        { q: "Which structure anchors Rhizopus to its substrate?", a: ["Stolons", "Sporangiophores", "Rhizoids", "Gametangia"], c: 2, d: 1 },
+        { q: "Rhizopus reproduces asexually through what?", a: ["Zygospores", "Sporangiophores", "Basidiospores", "Budding"], c: 1, d: 1 },
+        { q: "What color are mature sporangia usually?", a: ["Green", "Blue", "Black", "Red"], c: 2, d: 1 },
+        { q: "What structure forms during sexual reproduction?", a: ["Zygospore", "Conidia", "Ascus", "Mushroom"], c: 0, d: 1 },
+        { q: "Rhizopus is commonly known as what?", a: ["Yeast", "Black Bread Mold", "Penicillin", "Mushroom"], c: 1, d: 1 },
+        { q: "What is the main component of the cell wall in Rhizopus?", a: ["Cellulose", "Peptidoglycan", "Chitin", "Lignin"], c: 2, d: 1 },
+        { q: "What are the horizontal hyphae called?", a: ["Rhizoids", "Stolons", "Sporangiophores", "Septa"], c: 1, d: 1 },
+        { q: "Name the stalk that supports the sporangium.", a: ["Rhizoid", "Mycelium", "Sporangiophore", "Stolon"], c: 2, d: 1 },
+        
+        // DOK 2: Skills & Concepts
+        { q: "How does extracellular digestion benefit Rhizopus?", a: ["It moves the fungus", "It breaks down starch into glucose for absorption", "It produces oxygen", "It prevents infection"], c: 1, d: 2 },
+        { q: "Which life process is demonstrated by hyphae growing toward moisture?", a: ["Respiration", "Hydrotropism", "Excretion", "Reproduction"], c: 1, d: 2 },
+        { q: "What is the primary difference between stolons and rhizoids?", a: ["Color", "Function (Colonization vs Absorption)", "Size", "Reproductive ability"], c: 1, d: 2 },
+        { q: "Why is protoplasmic streaming important for Rhizopus?", a: ["For photosynthesis", "To transport nutrients to growing tips", "To kill bacteria", "To change the color"], c: 1, d: 2 },
+        { q: "The formation of a zygospore is triggered by:", a: ["Abundant food", "Unfavorable environmental conditions", "High oxygen", "Light"], c: 1, d: 2 },
+        { q: "Rhizopus is a saprophyte, meaning it:", a: ["Makes its own food", "Feeds on dead organic matter", "Is a parasite on humans only", "Lives in water"], c: 1, d: 2 },
+        { q: "In the MRS GREN framework, 'Sensitivity' in Rhizopus is shown by:", a: ["Muscle contraction", "Tropisms", "Spore release", "Digestion"], c: 1, d: 2 },
+        { q: "Sexual reproduction requires which mating types?", a: ["Male and Female", "Positive (+) and Negative (-)", "Seeds and Pollen", "North and South"], c: 1, d: 2 },
+        { q: "What happens when a sporangium matures?", a: ["It turns into a leaf", "It bursts to release spores", "It grows roots", "It disappears"], c: 1, d: 2 },
+        { q: "Which acid is commercially produced using Rhizopus?", a: ["Sulfuric Acid", "Fumaric Acid", "Hydrochloric Acid", "Nitric Acid"], c: 1, d: 2 },
+
+        // DOK 3: Strategic Thinking
+        { q: "Predict the outcome if the rhizoids failed to secrete enzymes.", a: ["The fungus would grow faster", "Extracellular digestion would stop, causing starvation", "It would switch to photosynthesis", "The stolons would become rhizoids"], c: 1, d: 3 },
+        { q: "Contrast asexual and sexual reproduction in Rhizopus regarding genetic diversity.", a: ["Asexual creates more diversity", "Sexual involves conjugation and increases diversity", "Both are identical", "Neither involves DNA"], c: 1, d: 3 },
+        { q: "Explain the role of the Zygosporangium's thick wall.", a: ["For aesthetic appeal", "To allow photosynthesis", "To protect the zygospore from harsh conditions", "To attract insects"], c: 2, d: 3 },
+        { q: "How does the coenocytic nature of hyphae facilitate rapid growth?", a: ["It makes the fungus heavy", "Uninterrupted cytoplasmic flow allows fast nutrient transport", "It prevents the spread of disease", "It requires less water"], c: 1, d: 3 },
+        { q: "Analyze the economic impact of Rhizopus in the food industry.", a: ["Only causes spoilage", "Useful for fermentation (tempeh) but causes spoilage (bread)", "It is the main ingredient in bread", "It has no impact"], c: 1, d: 3 },
+        { q: "Why is phototropism beneficial for sporangiophores?", a: ["To hide from light", "To ensure spores are released in open air for dispersal", "To get energy from the sun", "To stay warm"], c: 1, d: 3 },
+        { q: "How does Rhizopus contribute to nutrient cycling in an ecosystem?", a: ["By producing oxygen", "By decomposing dead matter and returning nutrients to soil", "By eating live animals", "By preventing decay"], c: 1, d: 3 },
+        { q: "Compare gametangia and sporangia.", a: ["Both are sexual", "Gametangia are for sexual fusion; sporangia for asexual spores", "Both are root structures", "They are identical"], c: 1, d: 3 },
+        { q: "Evaluate the risk of Rhizopus to an immunocompromised patient.", a: ["No risk", "Can cause Mucormycosis", "Provides vitamins", "Heals wounds"], c: 1, d: 3 },
+        { q: "If a stolon is cut, how does the mycelium respond?", a: ["It dies instantly", "It continues to grow from other hyphal tips (apical growth)", "It cries", "It turns into a flower"], c: 1, d: 3 },
+
+        // DOK 4: Extended Thinking
+        { q: "Design a scenario where sexual reproduction is more advantageous than asexual reproduction for Rhizopus.", a: ["During a time of perfect moisture and food", "During a long drought where survival depends on a resistant zygospore", "When the fungus is in a lab", "During high wind"], c: 1, d: 4 },
+        { q: "Synthesize the relationship between chemotropism and saprophytic nutrition.", a: ["They are unrelated", "Sensitivity allows the fungus to grow toward food for digestion", "Digestion causes chemotropism", "Nutrition prevents sensitivity"], c: 1, d: 4 },
+        { q: "Assess the biological necessity of the ' filamentous' structure in fungi like Rhizopus.", a: ["It makes them look like plants", "Provides high surface-area-to-volume ratio for maximum absorption", "It is an evolutionary mistake", "It helps them swim"], c: 1, d: 4 },
+        { q: "How might the discovery of Rhizopus-based steroids have changed modern medicine?", a: ["It didn't", "Enabled mass production of anti-inflammatory treatments like Cortisone", "It replaced surgery", "It cured the common cold"], c: 1, d: 4 },
+        { q: "Formulate a hypothesis for why Rhizopus lacks flagellated cells.", a: ["It forgot to grow them", "Adaptation to terrestrial life where wind dispersal is more effective than swimming", "It is too small to swim", "Flagella are too expensive"], c: 1, d: 4 },
+        { q: "Critique the use of 'Black Bread Mold' as a common name.", a: ["It is perfect", "It is misleading because it has many industrial and medical benefits", "It is too scientific", "It is too long"], c: 1, d: 4 },
+        { q: "Connect the process of protoplasmic streaming to the lack of septa in Rhizopus.", a: ["They are opposites", "The coenocytic structure allows unrestricted streaming for fast growth", "Streaming creates septa", "Septa are needed for streaming"], c: 1, d: 4 },
+        { q: "How does the Zygospore reflect an evolutionary adaptation to unpredictable climates?", a: ["It doesn't", "Its dormancy allows the species to persist through environmental shifts", "It allows the fungus to fly", "It changes the fungus's DNA to a plant's"], c: 1, d: 4 },
+        { q: "What would be the global impact if Rhizopus ceased to function as a decomposer?", a: ["Cleaner streets", "Massive buildup of organic waste and nutrient depletion in soil", "More food for humans", "Faster plant growth"], c: 1, d: 4 },
+        { q: "Defend the classification of Rhizopus in Zygomycota based on its reproductive structures.", a: ["It has no structures", "The presence of zygospores and conjugation is a defining trait", "It looks like a zygote", "It belongs in the plant kingdom"], c: 1, d: 4 },
+        
+        // Additional Qs to reach 50...
+        { q: "Where does apical growth occur?", a: ["In the center", "At the tips of hyphae", "In the spores", "In the rhizoids only"], c: 1, d: 1 },
+        { q: "Excretion in Rhizopus occurs mainly through:", a: ["A bladder", "The mouth", "Simple diffusion", "The sporangium"], c: 2, d: 1 },
+        { q: "Which mating type is required for conjugation?", a: ["Just +", "Just -", "Both + and -", "Neither"], c: 2, d: 1 },
+        { q: "Rhizopus stolonifer is known for affecting:", a: ["Iron", "Bread and soft fruits", "Rocks", "Plastic"], c: 1, d: 1 },
+        { q: "What is the ploidy of a zygospore?", a: ["Haploid", "Diploid", "Triploid", "None"], c: 1, d: 2 },
+        { q: "The enzyme Amylase in Rhizopus digests:", a: ["Proteins", "Starch", "Fats", "DNA"], c: 1, d: 2 },
+        { q: "Which is a 'negative' economic importance?", a: ["Tempeh", "Fumaric Acid", "Soft rot in fruits", "Cortisone"], c: 2, d: 1 },
+        { q: "Define 'Filamentous'.", a: ["Square-shaped", "Thread-like", "Round", "Invisible"], c: 1, d: 1 },
+        { q: "Which process is NOT one of the 7 life processes in Rhizopus?", a: ["Growth", "Photosynthesis", "Sensitivity", "Respiration"], c: 1, d: 1 },
+        { q: "The 'nodes' in Rhizopus are the points where:", a: ["Hyphae die", "Rhizoids and sporangiophores meet stolons", "Spores are made", "Oxygen enters"], c: 1, d: 2 }
+    ];
+
+    let currentQ = 0;
+
+    function showSection(id) {
+        document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        if(id === 'quiz') loadQuestion();
+    }
+
+    function loadQuestion() {
+        const q = quizData[currentQ];
+        document.getElementById('dok-level').innerText = "DOK Level " + q.d;
+        document.getElementById('question-number').innerText = `Question ${currentQ + 1} of 50`;
+        document.getElementById('question-text').innerText = q.q;
+        
+        const container = document.getElementById('options-container');
+        container.innerHTML = "";
+        document.getElementById('feedback').innerText = "";
+        
+        q.a.forEach((opt, index) => {
+            const btn = document.createElement('button');
+            btn.className = "option-btn";
+            btn.innerText = opt;
+            btn.onclick = () => checkAns(index, q.c);
+            container.appendChild(btn);
+        });
+    }
+
+    function checkAns(selected, correct) {
+        const feedback = document.getElementById('feedback');
+        const btns = document.querySelectorAll('.option-btn');
+        if(selected === correct) {
+            feedback.innerText = "✅ Correct!";
+            feedback.style.color = "green";
+            btns[selected].style.backgroundColor = "#c8e6c9";
+        } else {
+            feedback.innerText = "❌ Incorrect.";
+            feedback.style.color = "red";
+            btns[selected].style.backgroundColor = "#ffcdd2";
+            btns[correct].style.border = "2px solid green";
+        }
+    }
+
+    function nextQuestion() {
+        if(currentQ < quizData.length - 1) {
+            currentQ++;
+            loadQuestion();
+        }
+    }
+
+    function prevQuestion() {
+        if(currentQ > 0) {
+            currentQ--;
+            loadQuestion();
+        }
+    }
+
+    // Initialize first question
+    loadQuestion();
+</script>
+
+</body>
+</html>
